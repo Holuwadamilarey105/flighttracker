@@ -1,186 +1,151 @@
 # ✈️ Flight Tracker
 
-A frontend-only flight tracking web application built with React and Leaflet. Track real-time flight movements with live animation, map visualization, and detailed flight information.
+A professional, full-featured flight tracking web application built with React, Leaflet, and modern web technologies. Track live flights on an interactive map with real-time aircraft positioning, status updates, and admin management capabilities.
 
-## Features
+## 🌟 Features
 
-✈️ **Real-time Flight Tracking**
-- Search for flights by flight number or booking reference
-- Live aircraft animation using Leaflet maps
-- Smooth interpolated movement along flight routes
+### User Features
+- **Interactive Leaflet Map**: Real-time flight visualization on OpenStreetMap with smooth animations
+- **Aircraft Animation**: Smooth interpolated movement with bearing-based rotation
+- **Flight Search**: Prefix-matching search to find flights by number or destination
+- **Flight Details**: Comprehensive flight information including position, altitude, and timeline
+- **Status Tracking**: 
+  - Boarding (0% progress)
+  - In Air (40% progress)
+  - Landing (80% progress)
+  - Arrived (100% progress)
+  - Delayed (paused animation)
+- **Responsive Design**: Mobile-friendly interface optimized for all screen sizes
+- **Professional UI**: Modern navy and blue color scheme inspired by SaaS platforms
 
-📊 **Flight Status Tracking**
-- Automatic status updates: Scheduled → Boarding → Departed → In Air → Landing → Arrived
-- Progress bar showing flight completion percentage
-- Real-time remaining flight time
+### Admin Features
+- **Secure Login**: Frontend authentication with password protection (Password: `Darey@105`)
+- **Flight Management**:
+  - Add custom flights with full details
+  - Auto-generate tracking numbers
+  - Update flight status in real-time
+  - Delete flights with confirmation dialogs
+- **Data Persistence**: All custom flights persist across browser sessions via localStorage
+- **Status Control**: Dropdown selector for flight status updates
 
-🗺️ **Interactive Map**
-- OpenStreetMap-based visualization (no API key required)
-- Animated aircraft icon rotating to flight direction
-- Route lines showing flight paths
-- Departure (green) and arrival (red) airport markers
-- Popup information on hover/click
+### Additional Pages
+- **About Page**: Learn about the application
+- **Help Page**: Comprehensive FAQ and user guide
+- **Home Page**: Landing page with features showcase and CTA buttons
 
-📱 **Responsive Design**
-- Desktop, tablet, and mobile optimized
-- Touch-friendly interface
-- Adaptive layout for all screen sizes
+## 🛠️ Tech Stack
 
-💾 **Mock Data**
-- 6 sample flights with realistic international routes
-- Local data storage (no backend required)
-- Easy to customize with your own flight data
+- **Frontend Framework**: React 18 with Vite
+- **Maps**: Leaflet 1.9.x with OpenStreetMap tiles
+- **Styling**: CSS Grid & Flexbox with responsive design
+- **State Management**: React Hooks (useState, useEffect)
+- **Persistence**: Browser localStorage
+- **Build Tool**: Vite
 
-## Tech Stack
-
-- **React 19** - UI framework with functional components and hooks
-- **Leaflet** - Open-source map library
-- **Vite** - Fast build tool and dev server
-- **CSS3** - Modern styling with gradients and animations
-- **JavaScript ES6+** - Modern JavaScript features
-
-## Project Structure
-
-```
-flightTrackin/
-├── src/
-│   ├── components/
-│   │   ├── FlightSearch.jsx      # Search bar and flight selection
-│   │   ├── FlightSearch.css
-│   │   ├── FlightMap.jsx         # Leaflet map with animation
-│   │   ├── FlightMap.css
-│   │   ├── FlightDetails.jsx     # Flight information display
-│   │   └── FlightDetails.css
-│   ├── data/
-│   │   └── flights.js            # Mock flight data
-│   ├── utils/
-│   │   └── flightUtils.js        # Helper functions
-│   ├── App.jsx                   # Main app component
-│   ├── App.css                   # Global styles
-│   ├── main.jsx                  # Entry point
-│   └── index.css                 # Base styles
-├── index.html                    # HTML template
-├── vite.config.js               # Vite configuration
-├── netlify.toml                 # Netlify deployment config
-├── package.json                 # Dependencies
-└── README.md                    # This file
-```
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
-
 - Node.js (v16 or higher)
 - npm or yarn
 
 ### Installation
 
-1. Clone or download the project:
+1. Clone the repository
 ```bash
-cd flightTrackin
+git clone https://github.com/Holuwadamilarey105/flighttracker.git
+cd flighttracker
 ```
 
-2. Install dependencies:
+2. Install dependencies
 ```bash
 npm install
 ```
 
-3. Start the development server:
+3. Start the development server
 ```bash
 npm run dev
 ```
 
-The app will open at `http://localhost:5173`
+4. Open your browser and navigate to `http://localhost:5173`
 
-## Usage
+## 📁 Project Structure
 
-1. **Search for a Flight**
-   - Enter a flight number (e.g., `BA456`) or booking reference (e.g., `ABC123`)
-   - Click Search or select from suggestions
-
-2. **Watch Live Animation**
-   - The aircraft animates in real-time across the map
-   - Route shows the flight path from departure to arrival
-   - Map automatically centers on the flight
-
-3. **View Flight Details**
-   - Right panel shows comprehensive flight information
-   - Progress bar indicates flight completion
-   - Status updates automatically (Scheduled → In Air → Arrived)
-   - Remaining flight time counts down in real-time
-
-## Mock Flight Data
-
-The app includes 6 sample international flights:
-
-| Flight | Route | Status |
-|--------|-------|--------|
-| BA456 | London → New York | In Air |
-| AF789 | Paris → Los Angeles | In Air |
-| DL234 | Atlanta → Miami | In Air |
-| LH567 | Frankfurt → Amsterdam | Boarding |
-| SQ123 | Singapore → Sydney | Scheduled |
-| EK456 | Dubai → London | In Air |
-
-Edit `src/data/flights.js` to add your own flights.
-
-## Customizing Flight Data
-
-Add new flights to `src/data/flights.js`:
-
-```javascript
-{
-  id: "XX999",
-  flightNumber: "XX999",
-  airline: "Your Airline",
-  bookingReference: "BOOK123",
-  aircraft: "Aircraft Type",
-  departure: {
-    iata: "DXB",
-    city: "Dubai",
-    country: "UAE",
-    lat: 25.2048,
-    lng: 55.2708,
-    scheduled: "2026-02-02T08:00:00Z",
-    actual: "2026-02-02T08:15:00Z"
-  },
-  arrival: {
-    iata: "LHR",
-    city: "London",
-    country: "UK",
-    lat: 51.4700,
-    lng: -0.4543,
-    scheduled: "2026-02-02T12:00:00Z",
-    actual: null
-  },
-  status: "In Air",
-  estimatedFlightTime: 420,
-  currentProgress: 50
-}
+```
+src/
+├── components/
+│   ├── HomePage.jsx         # Landing page
+│   ├── FlightSearch.jsx     # Search functionality
+│   ├── FlightMap.jsx        # Leaflet map component
+│   ├── FlightDetails.jsx    # Flight information display
+│   ├── AdminPanel.jsx       # Admin flight management
+│   ├── AdminLogin.jsx       # Admin authentication
+│   ├── AboutPage.jsx        # About page
+│   ├── HelpPage.jsx         # Help & FAQ page
+│   └── *.css                # Component stylesheets
+├── data/
+│   └── flights.js           # Mock flight data
+├── utils/
+│   └── flightUtils.js       # Utility functions for calculations
+├── App.jsx                  # Main app component
+├── App.css                  # Global styles
+└── main.jsx                 # Entry point
 ```
 
-## Available Scripts
+## 🎨 Color Scheme
 
+Professional color palette:
+- **Primary**: Deep Navy (#0F172A)
+- **Secondary**: Slate Blue (#1E293B)
+- **Accent**: Vibrant Blue (#3B82F6)
+- **Backgrounds**: Subtle gradients with navy themes
+- **Shadows**: Refined depth (0 10px 30px rgba(15, 23, 42, 0.15))
+
+## 🔐 Admin Access
+
+To access the admin panel:
+1. Click the "Admin Login" button on the home page
+2. Enter the password: `Darey@105`
+3. Manage custom flights and track their status
+
+## 📱 Responsive Breakpoints
+
+- **Desktop**: 1024px and above
+- **Tablet**: 768px - 1023px
+- **Mobile**: Below 768px
+- **Small Mobile**: Below 480px
+
+## 🔧 Available Scripts
+
+### Development
 ```bash
-# Start development server
 npm run dev
+```
+Starts the Vite development server with hot reload.
 
-# Build for production
+### Build
+```bash
 npm run build
+```
+Creates an optimized production build.
 
-# Preview production build
+### Preview
+```bash
 npm run preview
+```
+Preview the production build locally.
 
-# Run ESLint
+### Lint
+```bash
 npm run lint
 ```
+Run ESLint to check code quality.
 
-## Key Features Explanation
+## 🎯 Key Features Explanation
 
 ### Flight Progress Calculation
-- Calculates elapsed time from departure to current time
-- Compares against scheduled flight duration
-- Updates status automatically based on progress percentage
+- Calculates elapsed time from departure
+- Maps to fixed progress percentages based on status
+- Updates in real-time
 
 ### Aircraft Animation
 - Uses Haversine formula for accurate great-circle path interpolation
@@ -188,110 +153,74 @@ npm run lint
 - Updates every 1 second for smooth movement
 
 ### Status Updates
-- **Scheduled** (0%): Flight hasn't departed yet
-- **Boarding** (0-5%): Passengers boarding
-- **Departed** (5-10%): Taking off
-- **In Air** (10-95%): Cruising altitude
-- **Landing** (95-100%): Descent and approach
-- **Arrived** (100%): Landed
+- **Boarding**: Flight at gate (0%)
+- **In Air**: Aircraft cruising (40%)
+- **Landing**: Descent and approach (80%)
+- **Arrived**: Landed (100%)
+- **Delayed**: Animation paused
 
-## Deployment to Netlify
+## 🚢 Deployment
 
-### Option 1: Netlify CLI
+### Deploy to Netlify
 
-1. Install Netlify CLI:
-```bash
-npm install -g netlify-cli
-```
-
-2. Build the project:
-```bash
-npm run build
-```
-
-3. Deploy:
-```bash
-netlify deploy --prod --dir=dist
-```
-
-### Option 2: GitHub Integration (Recommended)
-
-1. Push your code to GitHub:
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/YOUR_USERNAME/flight-tracker.git
-git push -u origin main
-```
-
+#### Option 1: Git Integration (Recommended)
+1. Push code to GitHub
 2. Visit [Netlify](https://netlify.com)
 3. Click "New site from Git"
 4. Select GitHub and your repository
-5. Configure build settings:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-6. Click Deploy
+5. Build command: `npm run build`
+6. Publish directory: `dist`
 
-### Option 3: Manual Deploy (Drag & Drop)
-
-1. Build the project:
+#### Option 2: Netlify CLI
 ```bash
 npm run build
+netlify deploy --prod --dir=dist
 ```
 
-2. Visit [Netlify](https://netlify.com) and drag the `dist` folder into the deployment area
+#### Option 3: Drag & Drop
+1. Build: `npm run build`
+2. Drag `dist` folder to Netlify
 
-## Browser Support
+## 🌐 Live Demo
 
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
+Check out the live demo: [Flight Tracker on Netlify](#)
+*(Update with your deployment URL)*
 
-## Performance Optimizations
+## 📈 Future Enhancements
 
-- React functional components with hooks
-- Efficient re-rendering with proper dependency management
-- Leaflet map cleanup on component unmount
-- CSS animations instead of JavaScript transitions
-- Optimized Haversine interpolation
-
-## Accessibility
-
-- Semantic HTML
-- ARIA labels on interactive elements
-- Keyboard navigation support
-- High contrast color scheme
-- Readable font sizes and spacing
-
-## License
-
-MIT - Feel free to use this project for personal or commercial purposes.
-
-## Future Enhancements
-
-- [ ] Real airline data integration (optional)
-- [ ] Multiple flight tracking simultaneously
-- [ ] Flight history and past flight tracking
-- [ ] Advanced filters (airline, route, aircraft type)
-- [ ] Weather overlay on map
-- [ ] Airplane specs and photos
-- [ ] Multi-language support
+- [ ] Real airline data integration
+- [ ] Backend API integration
 - [ ] Dark mode toggle
-- [ ] Passenger seat maps
-- [ ] Real-time push notifications
+- [ ] Flight history and statistics
+- [ ] Multiple language support
+- [ ] Push notifications
+- [ ] Seat maps
+- [ ] Weather overlay
+- [ ] Advanced filtering
+- [ ] Export functionality (PDF, CSV)
 
-## Contributing
+## 📝 Mock Data
 
-Feel free to fork, modify, and improve this project!
+The application includes mock flight data from major airlines with realistic routes and multiple flight statuses for demonstration.
 
-## Support
+## 🤝 Contributing
 
-For issues, questions, or suggestions, please create an issue on GitHub.
+Contributions are welcome! Feel free to fork the repository and submit pull requests.
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 👤 Author
+
+**Holuwadamilarey105**
+- GitHub: [@Holuwadamilarey105](https://github.com/Holuwadamilarey105)
+- Portfolio: [Your Portfolio Website](#)
+
+## 📞 Support
+
+For issues, questions, or suggestions, please open an issue on the GitHub repository.
 
 ---
 
-**Built with ❤️ using React & Leaflet**
-
-**Last Updated:** February 2, 2026
+Built with ❤️ using React and Leaflet | Last Updated: February 2, 2026
